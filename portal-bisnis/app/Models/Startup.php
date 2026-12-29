@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ImageUploader;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -46,24 +47,12 @@ class Startup extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        if (! $this->image) {
-            return null;
-        }
-
-        return str_starts_with($this->image, 'http')
-            ? $this->image
-            : asset(ltrim($this->image, '/'));
+        return ImageUploader::resolveUrl($this->image);
     }
 
     public function getLogoUrlAttribute(): ?string
     {
-        if (! $this->logo) {
-            return null;
-        }
-
-        return str_starts_with($this->logo, 'http')
-            ? $this->logo
-            : asset(ltrim($this->logo, '/'));
+        return ImageUploader::resolveUrl($this->logo);
     }
 
     public function getStatusVariantAttribute(): string

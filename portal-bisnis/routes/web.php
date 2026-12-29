@@ -1,6 +1,15 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
+use App\Http\Controllers\Admin\NewsController as AdminNewsController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\StartupController as AdminStartupController;
+use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AnnouncementController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
@@ -8,9 +17,6 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StartupController;
 use App\Http\Controllers\StudyProgramController;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 // Halaman Publik
@@ -33,33 +39,52 @@ Route::get('/startup/{startup:slug}', [StartupController::class, 'show'])->name(
 Route::get('/produk', [ProductController::class, 'index'])->name('products.index');
 Route::get('/produk/{product:slug}', [ProductController::class, 'show'])->name('products.show');
 
-// Halaman Login (selaras dengan tautan navbar pada desain Stitch)
-Route::view('/login', 'pages.auth.login')->name('login');
-Route::post('/login', function (Request $request): RedirectResponse {
-    $credentials = $request->validate([
-        'email' => ['required', 'email'],
-        'password' => ['required', 'string'],
-    ], [
-        'email.required' => 'Email institusi wajib diisi.',
-        'email.email' => 'Format email tidak valid.',
-        'password.required' => 'Password wajib diisi.',
-    ]);
+// Autentikasi
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-    if (Auth::attempt($credentials, $request->boolean('remember'))) {
-        $request->session()->regenerate();
+// Panel Admin & Editor
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'role:admin,editor'])
+    ->group(function (): void {
+        Route::get('/', DashboardController::class)->name('dashboard');
 
-        return redirect()->intended(route('home'))->with('status', 'Berhasil masuk ke portal sebagai '.Auth::user()->name.'.');
-    }
+        Route::resource('berita', AdminNewsController::class)
+            ->except('show')
+            ->parameters(['berita' => 'news'])
+            ->names('news');
 
-    return back()->withErrors([
-        'email' => 'Email atau password tidak sesuai dengan data akun.',
-    ])->onlyInput('email');
-})->name('login.attempt');
+        Route::resource('pengumuman', AdminAnnouncementController::class)
+            ->except('show')
+            ->parameters(['pengumuman' => 'announcement'])
+            ->names('announcements');
 
-Route::post('/logout', function (Request $request): RedirectResponse {
-    Auth::logout();
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
+        Route::resource('program-studi', AdminStudyProgramController::class)
+            ->except('show')
+            ->parameters(['program-studi' => 'program'])
+            ->names('programs');
 
-    return redirect()->route('home')->with('status', 'Anda telah keluar dari sesi.');
-})->name('logout');
+        Route::resource('fasilitas', AdminFacilityController::class)
+            ->except('show')
+            ->parameters(['fasilitas' => 'facility'])
+            ->names('facilities');
+
+        Route::resource('startup', AdminStartupController::class)
+            ->except('show')
+            ->parameters(['startup' => 'startup'])
+            ->names('startups');
+
+        Route::resource('produk', AdminProductController::class)
+            ->except('show')
+            ->parameters(['produk' => 'product'])
+            ->names('products');
+
+        // Khusus Admin (Editor akan menerima HTTP 403)
+        Route::resource('pengguna', AdminUserController::class)
+            ->except('show')
+            ->parameters(['pengguna' => 'user'])
+            ->names('users')
+            ->middleware('role:admin');
+    });

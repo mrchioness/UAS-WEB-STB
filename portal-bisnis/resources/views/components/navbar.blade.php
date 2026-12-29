@@ -146,6 +146,9 @@
                             <p class="truncate text-xs font-semibold text-primary">{{ Auth::user()->name }}</p>
                             <p class="truncate text-[11px] text-on-surface-variant">{{ Auth::user()->email }}</p>
                         </div>
+                        <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-container">
+                            Dashboard Admin
+                        </a>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="w-full px-4 py-2 text-left text-sm font-medium text-error transition-colors hover:bg-error-container/50">

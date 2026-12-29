@@ -1,0 +1,3 @@
+Baca AGENTS.md dan docs/PRD.md. Di folder portal-bisnis, php artisan test gagal di Tests\Feature\PublicPortalTest, test "login page validates and authenticates user", dengan pesan "Failed asserting that two strings are equal".
+
+Jalankan php artisan test --filter=PublicPortalTest, baca nilai expected dan actual, lalu cari penyebabnya di test, route, dan controller login. Perbaiki sesuai PRD. Jangan menghapus atau melemahkan test hanya supaya lulus. Pastikan ada test bahwa editor mendapat 403 di manajemen pengguna. Jangan membaca atau menampilkan isi .env. Jelaskan penyebabnya dengan bahasa sederhana.

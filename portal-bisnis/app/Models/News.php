@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ImageUploader;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -34,13 +35,7 @@ class News extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        if (! $this->image) {
-            return null;
-        }
-
-        return str_starts_with($this->image, 'http')
-            ? $this->image
-            : asset(ltrim($this->image, '/'));
+        return ImageUploader::resolveUrl($this->image);
     }
 
     public function getFormattedDateAttribute(): string
