@@ -18,13 +18,7 @@ class ImageUploader
     public static function store(UploadedFile $file, string $folder): string
     {
         $disk = static::diskName();
-        $path = $file->store('uploads/'.trim($folder, '/'), $disk);
-
-        if ($disk === 's3') {
-            return Storage::disk($disk)->url($path);
-        }
-
-        return $path;
+        return $file->store('uploads/'.trim($folder, '/'), $disk);
     }
 
     /**
