@@ -6,6 +6,94 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    /* STB — Business & Innovation Design System Tokens */
+    --color-primary: #102B4E;
+    --color-on-primary: #FFFFFF;
+    --color-primary-container: #E9EFF7;
+    --color-on-primary-container: #102B4E;
+
+    --color-secondary: #1A3A63;
+    --color-on-secondary: #FFFFFF;
+    --color-secondary-container: #D8E3F2;
+    --color-on-secondary-container: #102B4E;
+
+    --color-accent: #D4A64A;
+    --color-accent-hover: #C29438;
+    --color-on-accent: #102B4E;
+    --color-accent-container: #FAF3E0;
+    --color-on-accent-container: #6B4D0E;
+
+    --color-success: #15803D;
+    --color-success-container: #DCFCE7;
+    --color-on-success-container: #14532D;
+
+    --color-error: #BA1A1A;
+    --color-error-container: #FFDAD6;
+    --color-on-error-container: #93000A;
+
+    --color-surface: #FFFFFF;
+    --color-surface-low: #F4F6F9;
+    --color-surface-mid: #EAEFF5;
+    --color-surface-high: #E1E7EF;
+    --color-on-surface: #181C24;
+    --color-on-surface-variant: #4A5568;
+    --color-outline: #718096;
+    --color-outline-variant: #D5DCE4;
+
+    /* Typography */
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Radii */
+    --radius-btn: 0.5rem;
+    --radius-card: 0.75rem;
+    --radius-card-lg: 1rem;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+    }
+
+    body {
+        @apply bg-surface text-on-surface font-sans antialiased;
+        overflow-x: clip;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-display);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .stb-container {
+        @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8;
+    }
+
+    .stb-btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-colors duration-150 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+    }
+
+    .stb-btn-accent {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+    }
+
+    .stb-btn-outline {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-outline-variant bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-colors duration-150 hover:border-primary hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+    }
+
+    .stb-btn-ghost-light {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-150 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+    }
+
+    .stb-card {
+        @apply rounded-2xl border border-outline-variant bg-white transition-all duration-150;
+    }
 }
