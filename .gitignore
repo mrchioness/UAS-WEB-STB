@@ -3,3 +3,4 @@ desktop.ini
 .env
 node_modules/
 vendor/
+.env.mysql
